@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: estateflow-coreservice
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/coreservice
+    username: coreservice
+    password: coreservice
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    baseline-version: 0
+
+jwt:
+  secret: 7x!A@9mK#pL2$vN&qR*8sT%uW^5yE(4zF)3bG+6cH=1dJ~0
+  expiration: 86400000
+
+logging:
+  level:
+    root: INFO
+    com.estateflow: DEBUG
+    org.springframework.security: DEBUG
+    org.flywaydb: INFO
